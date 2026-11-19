@@ -1,0 +1,33 @@
+[package]
+name = "frost-hwi"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Bitcoin Core external signer for Frostsnap devices"
+
+[lib]
+name = "frost_hwi"
+
+[[bin]]
+name = "frost-hwi"
+path = "src/main.rs"
+
+[dependencies]
+# Pinned to upstream master so a build is reproducible and reviewers know exactly which coordinator
+# code is linked.
+frostsnap_core = { git = "https://github.com/frostsnap/frostsnap", rev = "03eceb115420cf9d27811d7512c806591bbf0e1b" }
+frostsnap_comms = { git = "https://github.com/frostsnap/frostsnap", rev = "03eceb115420cf9d27811d7512c806591bbf0e1b" }
+bincode = "2.0.1"
+miniscript = "12.3"
+# base64 for reading and writing PSBTs the way Core passes them.
+bitcoin = { version = "0.32", features = ["base64"] }
+# No libudev: on Linux the crate falls back to reading USB IDs from sysfs.
+serialport = { version = "4.6", default-features = false }
+rand_core = { version = "0.6", features = ["getrandom"] }
+serde_json = "1"
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+ctrlc = "3"
+
+[dev-dependencies]
+rand_chacha = "0.3"
